@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color My Battery & Notch</title>
+
+<!-- --- SCRIPT DYAL ADBLUEMEDIA --- -->
+<script type="text/javascript">
+  var LyfIj_QuJ_PAMJpc={"it":4614449,"key":"7c902"};
+</script>
+<script src="https://d19k1sh57v5k0g.cloudfront.net/3b5b7a5.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#eef2f7;
+  text-align:center;
+  padding:20px;
+  color:#111827;
+}
+
+.container{
+  max-width:700px;
+  margin:auto;
+}
+
+/* --- DYNAMIC HEADER STYLE (Men image_4.png) --- */
+.brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 40px 0 20px 0;
+}
+
+.brand-icon-box {
+  background: #ffffff;
+  width: 65px;
+  height: 65px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.ios-battery-icon {
+  width: 38px;
+  height: 18px;
+  border: 2.5px solid #4b5563;
+  border-radius: 5px;
+  padding: 1.5px;
+  position: relative;
+}
+
+.ios-battery-icon::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 3.5px;
+  width: 2.5px;
+  height: 6px;
+  background: #4b5563;
+  border-radius: 0 2px 2px 0;
+}
+
+.ios-battery-level {
+  width: 100%;
+  height: 100%;
+  background: #007aff; /* Dynamic Blue dyal image_4.png */
+  border-radius: 1.5px;
+}
+
+.brand-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111b29;
+  letter-spacing: -0.5px;
+}
+
+.badge{
+  display:inline-block;
+  background:white;
+  padding:14px 30px;
+  border-radius:40px;
+  margin:30px 0;
+  box-shadow:0 3px 10px rgba(0,0,0,.08);
+  color:#2563eb;
+  font-weight:bold;
+}
+
+h1{
+  font-size:55px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.gradient{
+  background:linear-gradient(90deg,#10b981,#3b82f6,#9333ea);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.desc{
+  font-size:24px;
+  color:#6b7280;
+  line-height:1.6;
+  margin-bottom:40px;
+}
+
+.btn{
+  width:100%;
+  padding:25px;
+  border:none;
+  border-radius:25px;
+  font-size:30px;
+  font-weight:bold;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(90deg,#081225,#374151);
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.02);
+}
+
+/* --- LOGO W PREVIEW DYAL IPHONE COMPONENT (Mabeddeldnach fih) --- */
+.phone{
+  width:300px;
+  margin:60px auto;
+  background:black;
+  border-radius:40px;
+  padding:30px;
+}
+
+.colors{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:20px;
+}
+
+.circle{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.card{
+  background:white;
+  padding:40px;
+  border-radius:30px;
+  margin:30px 0;
+  box-shadow:0 4px 15px rgba(0,0,0,.06);
+}
+
+.card h2{
+  margin-bottom:15px;
+}
+
+/* --- POPUP / MODAL STYLES --- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 30px;
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-box h2 {
+  font-size: 26px;
+  color: #0f172a;
+  margin-bottom: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sub-step {
+  font-size: 17px;
+  color: #94a3b8;
+  margin-bottom: 25px;
+  height: 24px;
+}
+
+.progress-container {
+  background: #e2e8f0;
+  border-radius: 20px;
+  height: 12px;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  background: #3b82f6;
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+}
+
+.percentage {
+  font-size: 16px;
+  font-weight: bold;
+  color: #475569;
+  margin-bottom: 30px;
+}
+
+.steps-list {
+  text-align: left;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: #94a3b8;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  flex-shrink: 0;
+}
+
+.step-item.active { color: #3b82f6; }
+.step-item.active .step-dot { background: #3b82f6; }
+.step-item.done { color: #10b981; }
+.step-item.done .step-dot { background: #10b981; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- --- NEW CLEAN BRAND HEADER (Men image_4.png) --- -->
+  <div class="brand-header">
+    <div class="brand-icon-box">
+      <div class="ios-battery-icon">
+        <div class="ios-battery-level"></div>
+      </div>
+    </div>
+    <div class="brand-title">Color My Battery</div>
+  </div>
+
+  <div class="badge">● iOS Customization Tool</div>
+
+  <h1>Personalize your <span class="gradient">iPhone battery</span> & <span class="gradient">Notch</span> icon</h1>
+
+  <p class="desc">
+    Add custom colors to your iPhone battery indicator and change your layout styles instantly.
+  </p>
+
+  <button class="btn" onclick="activate()">Activate on iOS</button>
+
+  <!-- --- PHONE COMPONENT (B9A KIFMA HOWA BHAL L-CODE DYALK) --- -->
+  <div class="phone">
+    <h3 style="color:white;">Choose Battery Color</h3>
+
+    <div class="colors">
+      <div class="circle" style="background:red" onclick="changeColor('red')"></div>
+      <div class="circle" style="background:orange" onclick="changeColor('orange')"></div>
+      <div class="circle" style="background:yellow" onclick="changeColor('yellow')"></div>
+      <div class="circle" style="background:green" onclick="changeColor('green')"></div>
+      <div class="circle" style="background:blue" onclick="changeColor('blue')"></div>
+    </div>
+
+    <div id="battery"
+    style="
+    margin:30px auto;
+    width:120px;
+    height:50px;
+    border:3px solid white;
+    border-radius:10px;
+    background:green;
+    "></div>
+  </div>
+
+  <div class="card">
+    <h2>Battery Level Colors</h2>
+    <p>Use custom colors for each battery percentage.</p>
+  </div>
+
+  <div class="card">
+    <h2>Theme Matching</h2>
+    <p>Match battery icon with your iPhone theme.</p>
+  </div>
+
+  <div class="card">
+    <h2>iPhone Notch Design</h2>
+    <p>Customize and style your dynamic island or notch background with cool layouts.</p>
+  </div>
+
+</div>
+
+<!-- --- MODAL POPUP --- -->
+<div class="modal-overlay" id="activationModal">
+  <div class="modal-box">
+    
+    <div id="loading-view">
+      <h2>Applying Customization<br>to your settings...</h2>
+      <div class="sub-step" id="sub-step-text">Detecting device...</div>
+      
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="percentage" id="percentage-text">0%</div>
+      
+      <div class="steps-list">
+        <div class="step-item" id="step1"><span class="step-dot"></span> Detecting device...</div>
+        <div class="step-item" id="step2"><span class="step-dot"></span> Loading layouts and themes...</div>
+        <div class="step-item" id="step3"><span class="step-dot"></span> Applying battery & notch setup...</div>
+        <div class="step-item" id="step4"><span class="step-dot"></span> Finalizing settings...</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function changeColor(color){
+  document.getElementById("battery").style.background = color;
+}
+
+function activate(){
+  document.getElementById("activationModal").style.display = "flex";
+  
+  let percentage = 0;
+  const progressBar = document.getElementById("progress-bar");
+  const percentageText = document.getElementById("percentage-text");
+  const subStepText = document.getElementById("sub-step-text");
+  
+  const steps = [
+    { max: 25, text: "Detecting device...", elementId: "step1" },
+    { max: 55, text: "Loading layouts and themes...", elementId: "step2" },
+    { max: 85, text: "Applying battery & notch setup...", elementId: "step3" },
+    { max: 100, text: "Finalizing settings...", elementId: "step4" }
+  ];
+
+  let currentStepIdx = 0;
+
+  const interval = setInterval(() => {
+    if (percentage >= 100) {
+      clearInterval(interval);
+      
+      setTimeout(() => {
+        document.getElementById("activationModal").style.display = "none";
+        
+        // Triggri l-locker automatic f l-akhir
+        if(typeof _Nr === 'function') {
+          _Nr(); 
+        } else {
+          console.log("Locker is triggered.");
+        }
+      }, 500);
+      return;
+    }
+
+    percentage++;
+    progressBar.style.width = percentage + "%";
+    percentageText.textContent = percentage + "%";
+
+    let activeStep = steps[currentStepIdx];
+    subStepText.textContent = activeStep.text;
+
+    steps.forEach((step, idx) => {
+      let el = document.getElementById(step.elementId);
+      if (idx < currentStepIdx) {
+        el.className = "step-item done";
+      } else if (idx === currentStepIdx) {
+        el.className = "step-item active";
+      } else {
+        el.className = "step-item";
+      }
+    });
+
+    if (percentage >= activeStep.max && currentStepIdx < steps.length - 1) {
+      currentStepIdx++;
+    }
+
+  }, 35);
+}
+</script>
+
+</body>
+</html>
